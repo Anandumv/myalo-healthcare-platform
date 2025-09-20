@@ -1,0 +1,614 @@
+{
+  "form": {
+    "id": "myalo-intake-form",
+    "title": "Myalo Behavioral Health - Digital Intake Form",
+    "description": "Let's get to know you better so we can provide the best possible care. This should take about 5-10 minutes.",
+    "theme": {
+      "primaryColor": "#9747ff",
+      "secondaryColor": "#dd3e89",
+      "accentColor": "#4a70e2",
+      "backgroundColor": "#ffffff",
+      "textColor": "#1f2937",
+      "borderRadius": "12px"
+    },
+    "settings": {
+      "showProgressBar": true,
+      "allowBackNavigation": true,
+      "autoSave": true,
+      "mobileOptimized": true,
+      "conversationalFlow": true
+    },
+    "fields": [
+      {
+        "id": "welcome",
+        "type": "welcome_screen",
+        "title": "Welcome to Myalo! 👋",
+        "description": "We're excited to help you on your mental wellness journey. This intake form will help us understand your needs and provide personalized care.",
+        "buttonText": "Let's get started",
+        "properties": {
+          "showButton": true,
+          "image": "https://images.pexels.com/photos/5327585/pexels-photo-5327585.jpeg"
+        }
+      },
+      {
+        "id": "personal_info",
+        "type": "group",
+        "title": "Let's start with some basic information",
+        "fields": [
+          {
+            "id": "first_name",
+            "type": "short_text",
+            "title": "What's your first name?",
+            "description": "We'd love to know what to call you",
+            "required": true,
+            "placeholder": "Enter your first name",
+            "validation": {
+              "minLength": 1,
+              "maxLength": 50
+            }
+          },
+          {
+            "id": "last_name",
+            "type": "short_text",
+            "title": "And your last name?",
+            "required": true,
+            "placeholder": "Enter your last name",
+            "validation": {
+              "minLength": 1,
+              "maxLength": 50
+            }
+          },
+          {
+            "id": "date_of_birth",
+            "type": "date",
+            "title": "When were you born?",
+            "description": "This helps us provide age-appropriate care",
+            "required": true,
+            "validation": {
+              "minAge": 18,
+              "maxAge": 100
+            }
+          },
+          {
+            "id": "gender",
+            "type": "multiple_choice",
+            "title": "How do you identify?",
+            "description": "This information helps us provide inclusive care",
+            "required": false,
+            "choices": [
+              { "id": "male", "label": "Male" },
+              { "id": "female", "label": "Female" },
+              { "id": "non_binary", "label": "Non-binary" },
+              { "id": "prefer_not_to_say", "label": "Prefer not to say" },
+              { "id": "other", "label": "Other", "allowOther": true }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "contact_info",
+        "type": "group",
+        "title": "How can we reach you?",
+        "fields": [
+          {
+            "id": "email",
+            "type": "email",
+            "title": "What's your email address?",
+            "description": "We'll use this for appointment confirmations and important updates",
+            "required": true,
+            "placeholder": "your.email@example.com"
+          },
+          {
+            "id": "phone",
+            "type": "phone_number",
+            "title": "What's your phone number?",
+            "description": "For appointment reminders and urgent communications",
+            "required": true,
+            "placeholder": "(555) 123-4567",
+            "validation": {
+              "format": "canadian"
+            }
+          },
+          {
+            "id": "preferred_contact",
+            "type": "multiple_choice",
+            "title": "How would you prefer we contact you?",
+            "required": true,
+            "choices": [
+              { "id": "email", "label": "📧 Email" },
+              { "id": "phone", "label": "📞 Phone call" },
+              { "id": "text", "label": "💬 Text message" },
+              { "id": "any", "label": "Any method is fine" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "location_info",
+        "type": "group",
+        "title": "Where are you located?",
+        "fields": [
+          {
+            "id": "province",
+            "type": "dropdown",
+            "title": "Which province or territory are you in?",
+            "description": "This helps us ensure we can provide services in your area",
+            "required": true,
+            "choices": [
+              { "id": "ab", "label": "Alberta" },
+              { "id": "bc", "label": "British Columbia" },
+              { "id": "mb", "label": "Manitoba" },
+              { "id": "nb", "label": "New Brunswick" },
+              { "id": "nl", "label": "Newfoundland and Labrador" },
+              { "id": "nt", "label": "Northwest Territories" },
+              { "id": "ns", "label": "Nova Scotia" },
+              { "id": "nu", "label": "Nunavut" },
+              { "id": "on", "label": "Ontario" },
+              { "id": "pe", "label": "Prince Edward Island" },
+              { "id": "qc", "label": "Quebec" },
+              { "id": "sk", "label": "Saskatchewan" },
+              { "id": "yt", "label": "Yukon" }
+            ]
+          },
+          {
+            "id": "postal_code",
+            "type": "short_text",
+            "title": "What's your postal code?",
+            "description": "For medication delivery and local service availability",
+            "required": true,
+            "placeholder": "A1A 1A1",
+            "validation": {
+              "pattern": "^[A-Za-z]\\d[A-Za-z] \\d[A-Za-z]\\d$"
+            }
+          }
+        ]
+      },
+      {
+        "id": "health_card",
+        "type": "group",
+        "title": "Health information",
+        "fields": [
+          {
+            "id": "has_health_card",
+            "type": "yes_no",
+            "title": "Do you have a valid Canadian health card?",
+            "required": true
+          },
+          {
+            "id": "health_card_province",
+            "type": "dropdown",
+            "title": "Which province issued your health card?",
+            "required": true,
+            "conditional": {
+              "field": "has_health_card",
+              "value": "yes"
+            },
+            "choices": [
+              { "id": "ab", "label": "Alberta" },
+              { "id": "bc", "label": "British Columbia" },
+              { "id": "mb", "label": "Manitoba" },
+              { "id": "nb", "label": "New Brunswick" },
+              { "id": "nl", "label": "Newfoundland and Labrador" },
+              { "id": "nt", "label": "Northwest Territories" },
+              { "id": "ns", "label": "Nova Scotia" },
+              { "id": "nu", "label": "Nunavut" },
+              { "id": "on", "label": "Ontario" },
+              { "id": "pe", "label": "Prince Edward Island" },
+              { "id": "qc", "label": "Quebec" },
+              { "id": "sk", "label": "Saskatchewan" },
+              { "id": "yt", "label": "Yukon" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "primary_concerns",
+        "type": "group",
+        "title": "What brings you to Myalo today?",
+        "description": "Help us understand your primary concerns so we can provide the best care",
+        "fields": [
+          {
+            "id": "main_concerns",
+            "type": "multiple_choice",
+            "title": "Which of these areas are you seeking help with? (Myalo specializes in ADHD, Depression, Anxiety, Addiction, and Medication Tapering)",
+            "description": "Select all that apply",
+            "required": true,
+            "multiple": true,
+            "choices": [
+              { "id": "adhd", "label": "🧠 ADHD/Attention difficulties" },
+              { "id": "depression", "label": "😔 Depression" },
+              { "id": "anxiety", "label": "😰 Anxiety" },
+              { "id": "addiction", "label": "🔄 Addiction/Substance use concerns" },
+              { "id": "medication_tapering", "label": "💊 Tapering Antidepressants or Benzodiazepines" },
+              { "id": "stress", "label": "😤 Stress management" },
+              { "id": "sleep", "label": "😴 Sleep issues" },
+              { "id": "relationships", "label": "💕 Relationship concerns" },
+              { "id": "work", "label": "💼 Work-related stress" },
+              { "id": "other", "label": "Other", "allowOther": true }
+            ]
+          },
+          {
+            "id": "concern_duration",
+            "type": "multiple_choice",
+            "title": "How long have you been experiencing these concerns?",
+            "required": true,
+            "choices": [
+              { "id": "recent", "label": "Less than 1 month" },
+              { "id": "few_months", "label": "1-6 months" },
+              { "id": "six_months_year", "label": "6 months - 1 year" },
+              { "id": "over_year", "label": "More than 1 year" },
+              { "id": "lifelong", "label": "Most of my life" }
+            ]
+          },
+          {
+            "id": "severity_impact",
+            "type": "opinion_scale",
+            "title": "How much are these concerns impacting your daily life?",
+            "description": "1 = Minimal impact, 10 = Severely impacting everything",
+            "required": true,
+            "scale": {
+              "min": 1,
+              "max": 10,
+              "minLabel": "Minimal impact",
+              "maxLabel": "Severe impact"
+            }
+          }
+        ]
+      },
+      {
+        "id": "symptoms_screening",
+        "type": "group",
+        "title": "Let's explore your symptoms",
+        "fields": [
+          {
+            "id": "adhd_symptoms",
+            "type": "multiple_choice",
+            "title": "Do you experience any of these attention-related symptoms?",
+            "description": "Select all that apply",
+            "multiple": true,
+            "conditional": {
+              "field": "main_concerns",
+              "contains": "adhd"
+            },
+            "choices": [
+              { "id": "difficulty_focusing", "label": "Difficulty focusing or concentrating" },
+              { "id": "easily_distracted", "label": "Easily distracted" },
+              { "id": "forgetfulness", "label": "Forgetfulness in daily activities" },
+              { "id": "restlessness", "label": "Restlessness or fidgeting" },
+              { "id": "impulsivity", "label": "Acting impulsively" },
+              { "id": "time_management", "label": "Difficulty with time management" },
+              { "id": "organization", "label": "Problems with organization" },
+              { "id": "completing_tasks", "label": "Trouble completing tasks" }
+            ]
+          },
+          {
+            "id": "anxiety_symptoms",
+            "type": "multiple_choice",
+            "title": "Which anxiety symptoms do you experience?",
+            "description": "Select all that apply",
+            "multiple": true,
+            "conditional": {
+              "field": "main_concerns",
+              "contains": "anxiety"
+            },
+            "choices": [
+              { "id": "excessive_worry", "label": "Excessive worry" },
+              { "id": "panic_attacks", "label": "Panic attacks" },
+              { "id": "physical_symptoms", "label": "Physical symptoms (racing heart, sweating)" },
+              { "id": "avoidance", "label": "Avoiding certain situations" },
+              { "id": "social_anxiety", "label": "Social anxiety" },
+              { "id": "sleep_anxiety", "label": "Difficulty sleeping due to worry" },
+              { "id": "concentration_anxiety", "label": "Trouble concentrating due to anxiety" }
+            ]
+          },
+          {
+            "id": "depression_symptoms",
+            "type": "multiple_choice",
+            "title": "Are you experiencing any of these mood-related symptoms?",
+            "description": "Select all that apply",
+            "multiple": true,
+            "conditional": {
+              "field": "main_concerns",
+              "contains": "depression"
+            },
+            "choices": [
+              { "id": "persistent_sadness", "label": "Persistent sadness or low mood" },
+              { "id": "loss_interest", "label": "Loss of interest in activities" },
+              { "id": "fatigue", "label": "Fatigue or low energy" },
+              { "id": "sleep_changes", "label": "Changes in sleep patterns" },
+              { "id": "appetite_changes", "label": "Changes in appetite" },
+              { "id": "worthlessness", "label": "Feelings of worthlessness or guilt" },
+              { "id": "concentration_depression", "label": "Difficulty concentrating" },
+              { "id": "hopelessness", "label": "Feelings of hopelessness" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "medical_history",
+        "type": "group",
+        "title": "Medical background",
+        "fields": [
+          {
+            "id": "previous_mental_health_treatment",
+            "type": "yes_no",
+            "title": "Have you received mental health treatment before?",
+            "required": true
+          },
+          {
+            "id": "previous_treatment_details",
+            "type": "long_text",
+            "title": "Can you tell us about your previous mental health treatment?",
+            "description": "Include therapy, medications, or other treatments",
+            "conditional": {
+              "field": "previous_mental_health_treatment",
+              "value": "yes"
+            },
+            "placeholder": "Please describe your previous treatment experiences..."
+          },
+          {
+            "id": "current_medications",
+            "type": "yes_no",
+            "title": "Are you currently taking any medications?",
+            "required": true
+          },
+          {
+            "id": "medication_list",
+            "type": "long_text",
+            "title": "Please list your current medications",
+            "description": "Include dosages if known",
+            "conditional": {
+              "field": "current_medications",
+              "value": "yes"
+            },
+            "placeholder": "Medication name, dosage, frequency..."
+          },
+          {
+            "id": "allergies",
+            "type": "yes_no",
+            "title": "Do you have any known drug allergies or adverse reactions?",
+            "required": true
+          },
+          {
+            "id": "allergy_details",
+            "type": "long_text",
+            "title": "Please describe your allergies or adverse reactions",
+            "conditional": {
+              "field": "allergies",
+              "value": "yes"
+            },
+            "placeholder": "Medication name and reaction..."
+          }
+        ]
+      },
+      {
+        "id": "lifestyle_factors",
+        "type": "group",
+        "title": "Lifestyle and wellness",
+        "fields": [
+          {
+            "id": "sleep_quality",
+            "type": "opinion_scale",
+            "title": "How would you rate your sleep quality?",
+            "required": true,
+            "scale": {
+              "min": 1,
+              "max": 10,
+              "minLabel": "Very poor",
+              "maxLabel": "Excellent"
+            }
+          },
+          {
+            "id": "exercise_frequency",
+            "type": "multiple_choice",
+            "title": "How often do you exercise?",
+            "required": true,
+            "choices": [
+              { "id": "daily", "label": "Daily" },
+              { "id": "few_times_week", "label": "A few times per week" },
+              { "id": "weekly", "label": "Once a week" },
+              { "id": "monthly", "label": "A few times per month" },
+              { "id": "rarely", "label": "Rarely" },
+              { "id": "never", "label": "Never" }
+            ]
+          },
+          {
+            "id": "alcohol_use",
+            "type": "multiple_choice",
+            "title": "How often do you consume alcohol?",
+            "required": true,
+            "choices": [
+              { "id": "never", "label": "Never" },
+              { "id": "rarely", "label": "Rarely (special occasions)" },
+              { "id": "monthly", "label": "Monthly" },
+              { "id": "weekly", "label": "Weekly" },
+              { "id": "few_times_week", "label": "A few times per week" },
+              { "id": "daily", "label": "Daily" }
+            ]
+          },
+          {
+            "id": "substance_use",
+            "type": "yes_no",
+            "title": "Do you use any recreational substances?",
+            "description": "This information is confidential and helps us provide safe care",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "support_system",
+        "type": "group",
+        "title": "Your support network",
+        "fields": [
+          {
+            "id": "emergency_contact_name",
+            "type": "short_text",
+            "title": "Emergency contact name",
+            "required": true,
+            "placeholder": "Full name"
+          },
+          {
+            "id": "emergency_contact_relationship",
+            "type": "short_text",
+            "title": "Relationship to you",
+            "required": true,
+            "placeholder": "e.g., spouse, parent, friend"
+          },
+          {
+            "id": "emergency_contact_phone",
+            "type": "phone_number",
+            "title": "Emergency contact phone number",
+            "required": true,
+            "placeholder": "(555) 123-4567"
+          },
+          {
+            "id": "support_system_quality",
+            "type": "opinion_scale",
+            "title": "How would you rate your current support system?",
+            "description": "Family, friends, community",
+            "required": true,
+            "scale": {
+              "min": 1,
+              "max": 10,
+              "minLabel": "Very poor",
+              "maxLabel": "Excellent"
+            }
+          }
+        ]
+      },
+      {
+        "id": "goals_expectations",
+        "type": "group",
+        "title": "Your goals and expectations",
+        "fields": [
+          {
+            "id": "treatment_goals",
+            "type": "long_text",
+            "title": "What are your main goals for treatment?",
+            "description": "What would you like to achieve through our services?",
+            "required": true,
+            "placeholder": "I hope to improve my ability to focus at work, reduce my anxiety levels, feel more confident in social situations..."
+          },
+          {
+            "id": "preferred_appointment_time",
+            "type": "multiple_choice",
+            "title": "When would you prefer appointments?",
+            "required": true,
+            "choices": [
+              { "id": "morning", "label": "🌅 Morning (8am-12pm)" },
+              { "id": "afternoon", "label": "☀️ Afternoon (12pm-5pm)" },
+              { "id": "evening", "label": "🌆 Evening (5pm-8pm)" },
+              { "id": "flexible", "label": "I'm flexible" }
+            ]
+          },
+          {
+            "id": "communication_preferences",
+            "type": "multiple_choice",
+            "title": "How would you like to receive appointment reminders?",
+            "multiple": true,
+            "choices": [
+              { "id": "email", "label": "📧 Email" },
+              { "id": "text", "label": "💬 Text message" },
+              { "id": "phone", "label": "📞 Phone call" },
+              { "id": "app", "label": "📱 App notification" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "consent_privacy",
+        "type": "group",
+        "title": "Consent and privacy",
+        "fields": [
+          {
+            "id": "privacy_consent",
+            "type": "legal",
+            "title": "Privacy and data handling consent",
+            "description": "Please review and accept our privacy policy",
+            "required": true,
+            "content": "I understand that Myalo Behavioural Health will collect, use, and disclose my personal health information in accordance with applicable privacy legislation including the Personal Health Information Protection Act (PHIPA). I consent to the collection, use, and disclosure of my personal health information for the purposes of providing healthcare services, treatment planning, and administrative purposes related to my care.",
+            "acceptText": "I agree to the privacy policy"
+          },
+          {
+            "id": "treatment_consent",
+            "type": "legal",
+            "title": "Consent to treatment",
+            "required": true,
+            "content": "I consent to receive mental health assessment and treatment services from Myalo Behavioural Health. I understand that treatment may include medication management, therapy, and other interventions as deemed appropriate by my healthcare provider. I understand the risks and benefits of treatment and have had the opportunity to ask questions.",
+            "acceptText": "I consent to treatment"
+          },
+          {
+            "id": "telehealth_consent",
+            "type": "legal",
+            "title": "Telehealth services consent",
+            "required": true,
+            "content": "I consent to receive healthcare services through telehealth platforms including video consultations, phone calls, and secure messaging. I understand the limitations of telehealth services and that in-person care may be necessary in some situations.",
+            "acceptText": "I consent to telehealth services"
+          }
+        ]
+      },
+      {
+        "id": "completion",
+        "type": "thank_you_screen",
+        "title": "Thank you for completing your intake! 🎉",
+        "description": "We've received your information and our clinical team will review it shortly. You should hear from us within 24 hours to schedule your first appointment.",
+        "properties": {
+          "showSocialShare": false,
+          "redirectUrl": "/login",
+          "showButton": true,
+          "buttonText": "Sign In to Continue"
+        }
+      }
+    ],
+    "logic": [
+      {
+        "condition": {
+          "field": "has_health_card",
+          "operator": "equals",
+          "value": "no"
+        },
+        "action": {
+          "type": "show_message",
+          "message": "No problem! We can still provide services. Some costs may apply for those without provincial health coverage."
+        }
+      },
+      {
+        "condition": {
+          "field": "severity_impact",
+          "operator": "greater_than",
+          "value": 8
+        },
+        "action": {
+          "type": "priority_flag",
+          "message": "High priority case - severe impact reported"
+        }
+      },
+      {
+        "condition": {
+          "field": "main_concerns",
+          "operator": "contains",
+          "value": "adhd"
+        },
+        "action": {
+          "type": "add_assessment",
+          "assessment": "adhd_screening"
+        }
+      }
+    ],
+    "notifications": {
+      "completion": {
+        "email": {
+          "to": "intake@myalo.ca",
+          "subject": "New Patient Intake Completed",
+          "template": "new_intake_notification"
+        },
+        "patient": {
+          "email": {
+            "subject": "Welcome to Myalo - Next Steps",
+            "template": "intake_completion_patient"
+          }
+        }
+      }
+    }
+  }
+}

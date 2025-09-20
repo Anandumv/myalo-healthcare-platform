@@ -1,0 +1,474 @@
+{
+  "screening": {
+    "id": "myalo-clinical-screening",
+    "title": "Myalo Behavioral Health Clinical Screening Intake",
+    "description": "Comprehensive mental health screening assessment",
+    "settings": {
+      "requireAgeVerification": true,
+      "minimumAge": 18,
+      "showProgressBar": true,
+      "autoSave": true
+    },
+    "ageVerification": {
+      "title": "Age Verification Required",
+      "description": "To ensure we provide appropriate care, please confirm your age group.",
+      "options": [
+        {
+          "id": "adult",
+          "label": "18 years and older",
+          "action": "continue"
+        },
+        {
+          "id": "minor",
+          "label": "Less than 18 years of age",
+          "action": "redirect",
+          "redirectMessage": "We appreciate your interest in Myalo. For individuals under 18, please have a parent or guardian contact us directly at 1-888-251-4488 to discuss appropriate care options."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "patient_info",
+        "title": "Patient Information",
+        "description": "Please provide your basic information",
+        "fields": [
+          {
+            "id": "date_of_birth",
+            "type": "date",
+            "title": "Date of Birth",
+            "required": true,
+            "placeholder": "Select your date of birth"
+          },
+          {
+            "id": "patient_full_name",
+            "type": "text",
+            "title": "Patient Full Name",
+            "required": true,
+            "placeholder": "Enter your full legal name"
+          }
+        ]
+      },
+      {
+        "id": "health_card_info",
+        "title": "Health Card Information",
+        "description": "Please provide your Canadian health card details",
+        "fields": [
+          {
+            "id": "health_card_number",
+            "type": "text",
+            "title": "Health Card Number",
+            "description": "Enter your 10-digit health card number",
+            "required": true,
+            "placeholder": "1234567890",
+            "validation": {
+              "pattern": "^[0-9]{10}$",
+              "minLength": 10,
+              "maxLength": 10
+            }
+          },
+          {
+            "id": "version_code",
+            "type": "text",
+            "title": "Version Code",
+            "description": "Enter the 2-letter version code from your health card",
+            "required": true,
+            "placeholder": "AB",
+            "validation": {
+              "pattern": "^[A-Za-z]{2}$",
+              "minLength": 2,
+              "maxLength": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "depression_screening",
+        "title": "Depression Screening",
+        "description": "Over the past two weeks, how often have you experienced the following?",
+        "type": "checklist",
+        "fields": [
+          {
+            "id": "depression_symptoms",
+            "type": "multiple_choice",
+            "title": "Please select all symptoms you've experienced over the past two weeks:",
+            "multiple": true,
+            "required": false,
+            "choices": [
+              {
+                "id": "little_interest",
+                "label": "Little interest or pleasure in doing things"
+              },
+              {
+                "id": "feeling_down",
+                "label": "Feeling down, depressed, or hopeless"
+              },
+              {
+                "id": "sleep_trouble",
+                "label": "Trouble falling or staying asleep, or sleeping too much"
+              },
+              {
+                "id": "feeling_tired",
+                "label": "Feeling tired or having little energy"
+              },
+              {
+                "id": "appetite_changes",
+                "label": "Poor appetite or overeating"
+              },
+              {
+                "id": "feeling_bad",
+                "label": "Feeling bad about yourself, or feeling like a failure"
+              },
+              {
+                "id": "trouble_concentrating",
+                "label": "Trouble concentrating on things (e.g., reading or watching TV)"
+              },
+              {
+                "id": "moving_slowly",
+                "label": "Moving or speaking slowly—or being so fidgety that others notice"
+              },
+              {
+                "id": "thoughts_of_death",
+                "label": "Thoughts of being better off dead or of hurting yourself"
+              }
+            ]
+          },
+          {
+            "id": "depression_impact",
+            "type": "long_text",
+            "title": "If you selected any symptoms above, please describe how they impact your daily life:",
+            "required": false,
+            "placeholder": "Describe the impact on work, relationships, daily activities...",
+            "conditional": {
+              "field": "depression_symptoms",
+              "hasAnyValue": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "anxiety_screening",
+        "title": "Anxiety Screening",
+        "description": "Over the last two weeks, how often have you felt:",
+        "fields": [
+          {
+            "id": "anxiety_symptoms",
+            "type": "multiple_choice",
+            "title": "Please select all symptoms you've experienced over the past two weeks:",
+            "multiple": true,
+            "required": false,
+            "choices": [
+              {
+                "id": "nervous_anxious",
+                "label": "Nervous, anxious, or on edge"
+              },
+              {
+                "id": "cant_stop_worrying",
+                "label": "Not able to stop or control worrying"
+              },
+              {
+                "id": "worrying_too_much",
+                "label": "Worrying too much about different things"
+              },
+              {
+                "id": "trouble_relaxing",
+                "label": "Trouble relaxing"
+              },
+              {
+                "id": "restlessness",
+                "label": "Restlessness so severe it's hard to sit still"
+              },
+              {
+                "id": "easily_annoyed",
+                "label": "Easily annoyed or irritable"
+              },
+              {
+                "id": "feeling_afraid",
+                "label": "Feeling afraid as if something awful might happen"
+              }
+            ]
+          },
+          {
+            "id": "panic_attacks",
+            "type": "yes_no",
+            "title": "Have you experienced panic attacks?",
+            "required": true
+          },
+          {
+            "id": "anxiety_interference",
+            "type": "yes_no",
+            "title": "Do these symptoms interfere with your work, social, or personal life?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "adhd_screening",
+        "title": "Adult ADHD Screening",
+        "description": "Check all that apply regularly over the last 6 months:",
+        "fields": [
+          {
+            "id": "adhd_symptoms",
+            "type": "multiple_choice",
+            "title": "Please select all symptoms that apply to you regularly over the last 6 months:",
+            "multiple": true,
+            "required": false,
+            "choices": [
+              {
+                "id": "difficulty_focusing",
+                "label": "Difficulty staying focused on boring or repetitive tasks"
+              },
+              {
+                "id": "frequently_distracted",
+                "label": "Frequently distracted by unrelated stimuli"
+              },
+              {
+                "id": "forgetful_daily",
+                "label": "Often forgetful in daily activities (appointments, bills, calls)"
+              },
+              {
+                "id": "organization_struggle",
+                "label": "Struggle with organization and time management"
+              },
+              {
+                "id": "act_impulsively",
+                "label": "Tendency to act impulsively or interrupt others"
+              },
+              {
+                "id": "internal_restlessness",
+                "label": "Feel internally restless even while sitting still"
+              },
+              {
+                "id": "childhood_onset",
+                "label": "Problems began in childhood and persist today"
+              },
+              {
+                "id": "negative_impact",
+                "label": "Symptoms negatively impact job, relationships, or schooling"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "substance_screening",
+        "title": "Addiction / Substance Use Screening",
+        "fields": [
+          {
+            "id": "substance_use_symptoms",
+            "type": "multiple_choice",
+            "title": "Please select all that apply to your substance use:",
+            "multiple": true,
+            "required": false,
+            "choices": [
+              {
+                "id": "regular_use",
+                "label": "Do you regularly use alcohol, cannabis, or other substances?"
+              },
+              {
+                "id": "difficulty_cutting_back",
+                "label": "Have you ever tried to cut back or stop and found it difficult?"
+              },
+              {
+                "id": "caused_problems",
+                "label": "Has your use caused problems at work, home, or in relationships?"
+              },
+              {
+                "id": "cravings_withdrawal",
+                "label": "Do you experience cravings or withdrawal symptoms when not using?"
+              },
+              {
+                "id": "others_concerned",
+                "label": "Have others expressed concern about your substance use?"
+              },
+              {
+                "id": "coping_mechanism",
+                "label": "Have you used substances to cope with stress, trauma, or mental health symptoms?"
+              },
+              {
+                "id": "previous_treatment",
+                "label": "Have you ever been treated for addiction or substance use?"
+              }
+            ]
+          },
+          {
+            "id": "substances_used",
+            "type": "long_text",
+            "title": "If you answered yes to any above, which substances?",
+            "required": false,
+            "placeholder": "Please list specific substances...",
+            "conditional": {
+              "field": "substance_use_symptoms",
+              "hasAnyValue": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "medication_tapering",
+        "title": "Medication Tapering Assessment",
+        "description": "Help us understand your current medication situation and tapering needs",
+        "fields": [
+          {
+            "id": "current_medications",
+            "type": "multiple_choice",
+            "title": "Are you currently taking any of these medications that you'd like to taper or discontinue?",
+            "multiple": true,
+            "required": false,
+            "choices": [
+              {
+                "id": "antidepressants",
+                "label": "Antidepressants (SSRIs, SNRIs, tricyclics, etc.)"
+              },
+              {
+                "id": "benzodiazepines",
+                "label": "Benzodiazepines (Ativan, Xanax, Valium, Klonopin, etc.)"
+              },
+              {
+                "id": "sleep_medications",
+                "label": "Sleep medications (Ambien, Lunesta, etc.)"
+              },
+              {
+                "id": "mood_stabilizers",
+                "label": "Mood stabilizers"
+              },
+              {
+                "id": "other_psychiatric",
+                "label": "Other psychiatric medications"
+              },
+              {
+                "id": "none",
+                "label": "None of the above"
+              }
+            ]
+          },
+          {
+            "id": "tapering_concerns",
+            "type": "multiple_choice",
+            "title": "What concerns do you have about your current medications?",
+            "multiple": true,
+            "required": false,
+            "conditional": {
+              "field": "current_medications",
+              "hasAnyValue": true
+            },
+            "choices": [
+              {
+                "id": "side_effects",
+                "label": "Experiencing unwanted side effects"
+              },
+              {
+                "id": "dependency",
+                "label": "Concerned about dependency or tolerance"
+              },
+              {
+                "id": "effectiveness",
+                "label": "Medication no longer seems effective"
+              },
+              {
+                "id": "withdrawal_symptoms",
+                "label": "Experiencing withdrawal symptoms when missing doses"
+              },
+              {
+                "id": "want_to_stop",
+                "label": "Want to try managing without medication"
+              },
+              {
+                "id": "doctor_recommended",
+                "label": "Doctor recommended tapering"
+              }
+            ]
+          },
+          {
+            "id": "previous_tapering",
+            "type": "yes_no",
+            "title": "Have you tried to reduce or stop these medications before?",
+            "required": false,
+            "conditional": {
+              "field": "current_medications",
+              "hasAnyValue": true
+            }
+          },
+          {
+            "id": "tapering_experience",
+            "type": "long_text",
+            "title": "Please describe your previous experience with reducing or stopping medications:",
+            "required": false,
+            "placeholder": "Include any withdrawal symptoms, timeline, support received...",
+            "conditional": {
+              "field": "previous_tapering",
+              "value": "yes"
+            }
+          }
+        ]
+      },
+      {
+        "id": "safety_screening",
+        "title": "Psychiatric Safety & Medication Contraindication Screening",
+        "fields": [
+          {
+            "id": "safety_concerns",
+            "type": "multiple_choice",
+            "title": "Please select all that apply to your medical history:",
+            "multiple": true,
+            "required": false,
+            "choices": [
+              {
+                "id": "bipolar_history",
+                "label": "History of bipolar disorder (e.g., manic/hypomanic episodes)?"
+              },
+              {
+                "id": "psychosis_history",
+                "label": "Diagnosed with psychosis or schizophrenia?"
+              },
+              {
+                "id": "suicide_attempts",
+                "label": "History of suicide attempts or serious self-harm?"
+              },
+              {
+                "id": "involuntary_detention",
+                "label": "Ever involuntarily detained in a mental health facility?"
+              },
+              {
+                "id": "pregnancy_status",
+                "label": "Currently pregnant, breastfeeding, or planning to be?"
+              },
+              {
+                "id": "medical_conditions",
+                "label": "Have a seizure disorder, liver disease, or cardiac condition?"
+              },
+              {
+                "id": "medication_allergies",
+                "label": "Any known allergies or sensitivities to psychiatric medications?"
+              },
+              {
+                "id": "current_medications",
+                "label": "Currently taking psychiatric or controlled medications?"
+              },
+              {
+                "id": "adverse_reactions",
+                "label": "Ever had severe side effects or adverse reactions to medications?"
+              }
+            ]
+          },
+          {
+            "id": "clinical_notes",
+            "type": "long_text",
+            "title": "Notes for clinical consideration:",
+            "required": false,
+            "placeholder": "Please provide any additional information that may be relevant for your care...",
+            "conditional": {
+              "field": "safety_concerns",
+              "hasAnyValue": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "completion",
+        "title": "Screening Complete",
+        "description": "Thank you for completing the clinical screening. Your responses will be reviewed by our clinical team.",
+        "type": "completion"
+      }
+    ]
+  }
+}
